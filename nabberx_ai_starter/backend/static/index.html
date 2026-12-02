@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nabberx AI | Software Intelligence</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">N</span><div><strong>Nabberx AI</strong><small>Software Intelligence</small></div></div>
+  <span class="status"><i></i> AI assistance</span>
+</header>
+<main class="shell">
+  <section class="hero">
+    <p class="eyebrow">NABBERX · SOFTWARE INTELLIGENCE</p>
+    <h1>Make better technology decisions.</h1>
+    <p class="sub">Find software that fits your business or get structured guidance on an existing software issue.</p>
+  </section>
+
+  <nav class="tabs" aria-label="Choose a service">
+    <button class="tab active" data-panel="advisor">✦ Find software</button>
+    <button class="tab" data-panel="diagnostic">⌕ Diagnose a problem</button>
+  </nav>
+
+  <section id="advisor" class="panel">
+    <div class="panel-heading"><div><span class="step">01 / SOFTWARE ADVISOR</span><h2>What does your business need?</h2><p>Describe the outcome you want. We'll compare it with the available catalogue.</p></div></div>
+    <form id="advisor-form" class="form-grid">
+      <label>Industry<input name="industry" required placeholder="e.g. Manufacturing"></label>
+      <label>Company size<select name="company_size"><option>1-50</option><option>51-200</option><option selected>201-500</option><option>501-1000</option><option>1000+</option></select></label>
+      <label>Number of users<input name="user_count" type="number" min="1" value="100" required></label>
+      <label>Budget<input name="budget" placeholder="e.g. ₹10 lakh annually"></label>
+      <label>Preferred deployment<select name="deployment"><option>No preference</option><option>Cloud</option><option>On-premise</option><option>Hybrid</option></select></label>
+      <label class="wide">Key requirements <span class="hint">Separate items with commas</span><input name="requirements" placeholder="inventory, procurement, reporting"></label>
+      <label class="wide">Describe your business requirement<textarea name="description" required minlength="10" rows="4" placeholder="What are you trying to improve? Which workflows must the software support?"></textarea></label>
+      <div class="wide"><button class="primary" type="submit">Analyze software requirements <span>→</span></button></div>
+    </form>
+  </section>
+
+  <section id="diagnostic" class="panel hidden">
+    <div class="panel-heading"><div><span class="step">02 / SOFTWARE DIAGNOSTICS</span><h2>Tell us what isn't working.</h2><p>Share the symptoms and business impact. Do not include credentials or confidential data.</p></div></div>
+    <form id="diagnostic-form" class="form-grid">
+      <label>Software / platform name<input name="software_name" required placeholder="e.g. Microsoft 365"></label>
+      <label>Category<select name="category"><option>Business Software</option><option>ERP</option><option>CRM</option><option>ITSM</option><option>IT Operations</option><option>ITAM</option><option>GRC & Security</option><option>Cloud Infrastructure</option><option>Other</option></select></label>
+      <label class="wide">Environment<input name="environment" placeholder="OS, version, browser, deployment (if known)"></label>
+      <label class="wide">Error message<input name="error_message" required placeholder="Paste the sanitized error text"></label>
+      <label class="wide">What is happening? <textarea name="symptoms" required minlength="5" rows="3" placeholder="Describe what you expected and what actually happened."></textarea></label>
+      <label>Who is affected?<select name="scope"><option>One user</option><option>Multiple users</option><option>Entire department</option><option>Entire organization</option><option>Unknown</option></select></label>
+      <label>Business impact<input name="business_impact" required placeholder="What work or service is affected?"></label>
+      <div class="wide"><button class="primary" type="submit">Analyze the problem <span>→</span></button></div>
+    </form>
+  </section>
+
+  <section id="result" class="result hidden" aria-live="polite">
+    <div class="result-head"><div><span class="step">AI ANALYSIS</span><h2>Your assessment</h2></div><button id="reset" class="secondary">New assessment</button></div>
+    <div id="result-content"></div>
+  </section>
+  <p class="disclaimer">AI-generated guidance is preliminary and must be validated. Do not submit passwords, API keys, personal information or sensitive production data. No production changes are performed by this tool.</p>
+</main>
+<footer>© Nabberx · Software Intelligence</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
